@@ -20,7 +20,7 @@ variables:
   - template: "variables.yml"
 
 extends:
-  template: apps/job.helmPush.yml@templates
+  template: apps/job.helmTemplatePush.yml@templates
   
   #parameter to pass for CI
   parameters:
