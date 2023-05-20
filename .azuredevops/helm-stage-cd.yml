@@ -1,4 +1,4 @@
-name: "application-deployment"
+name: "helm-app-boilerplate-deployment"
 
 trigger:
   branches:
