@@ -1,0 +1,30 @@
+name: "application-deployment"
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - 'featureflag/**'
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/common-templates
+      ref: refs/heads/main
+
+
+variables: 
+  - template: "variables.yml"
+
+extends:
+  template: apps/job.helmPush.yml@templates
+  
+  #parameter to pass for CI
+  parameters:
+    applicationHelmFilePath: "app-boilerplate-chart"
+    helmPackageName: "app-biolertemplate-chart"
+    acrRegistry: "featureflagacr"
+    imageTag: "0.1.1"
