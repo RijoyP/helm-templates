@@ -6,7 +6,7 @@ trigger:
       - main
   paths:
     include:
-      - 'featureflag/**'
+      - '.azuredevops/**'
 
 resources:
   repositories:
@@ -27,4 +27,4 @@ extends:
     applicationHelmFilePath: "app-boilerplate-chart"
     helmPackageName: "app-boilerplate-chart"
     acrRegistry: "featureflagacr"
-    imageTag: "0.1.1"
+    imageTag: "0.1.2"
