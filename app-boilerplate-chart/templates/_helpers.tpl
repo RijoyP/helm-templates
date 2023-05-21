@@ -1,7 +1,7 @@
 {{/*
 Expand the name of the chart.
 */}}
-{{- define "featureflag-client-helm-charts.name" -}}
+{{- define "app-boilerplate-chart.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
@@ -10,7 +10,7 @@ Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 If release name contains chart name it will be used as a full name.
 */}}
-{{- define "featureflag-client-helm-charts.fullname" -}}
+{{- define "app-boilerplate-chart.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -26,16 +26,16 @@ If release name contains chart name it will be used as a full name.
 {{/*
 Create chart name and version as used by the chart label.
 */}}
-{{- define "featureflag-client-helm-charts.chart" -}}
+{{- define "app-boilerplate-chart.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Common labels
 */}}
-{{- define "featureflag-client-helm-charts.labels" -}}
-helm.sh/chart: {{ include "featureflag-client-helm-charts.chart" . }}
-{{ include "featureflag-client-helm-charts.selectorLabels" . }}
+{{- define "app-boilerplate-chart.labels" -}}
+helm.sh/chart: {{ include "app-boilerplate-chart.chart" . }}
+{{ include "app-boilerplate-chart.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -45,17 +45,17 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels
 */}}
-{{- define "featureflag-client-helm-charts.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "featureflag-client-helm-charts.name" . }}
+{{- define "app-boilerplate-chart.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "app-boilerplate-chart.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Create the name of the service account to use
 */}}
-{{- define "featureflag-client-helm-charts.serviceAccountName" -}}
+{{- define "app-boilerplate-chart.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
-{{- default (include "featureflag-client-helm-charts.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "app-boilerplate-chart.fullname" .) .Values.serviceAccount.name }}
 {{- else }}
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}

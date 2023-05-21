@@ -1,15 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "featureflag-client-helm-charts.fullname" . }}
+  name: {{ include "app-boilerplate-chart.fullname" . }}-svc
   labels:
-    {{- include "featureflag-client-helm-charts.labels" . | nindent 4 }}
+    {{- include "app-boilerplate-chart.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   ports:
     - port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.targetPort }}
-      protocol: TCP
-      name: http
+      targetPort: {{ .Values.service.containerPort }}
+      protocol: {{ .Values.service.protocol }}
   selector:
-    {{- include "featureflag-client-helm-charts.selectorLabels" . | nindent 4 }}
+    {{- include "app-boilerplate-chart.selectorLabels" . | nindent 4 }}
