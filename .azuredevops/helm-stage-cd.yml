@@ -1,4 +1,4 @@
-name: "application-deployment"
+name: "helm-app-boilerplate-deployment"
 
 trigger:
   branches:
@@ -6,7 +6,7 @@ trigger:
       - main
   paths:
     include:
-      - 'featureflag/**'
+      - '.azuredevops/**'
 
 resources:
   repositories:
@@ -20,11 +20,11 @@ variables:
   - template: "variables.yml"
 
 extends:
-  template: apps/job.helmPush.yml@templates
+  template: apps/job.helmTemplatePush.yml@templates
   
   #parameter to pass for CI
   parameters:
     applicationHelmFilePath: "app-boilerplate-chart"
-    helmPackageName: "app-biolertemplate-chart"
+    helmPackageName: "app-boilerplate-chart"
     acrRegistry: "featureflagacr"
-    imageTag: "0.1.1"
+    imageTag: "0.1.2"
