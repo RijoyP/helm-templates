@@ -26,5 +26,5 @@ extends:
   parameters:
     applicationHelmFilePath: "app-boilerplate-chart"
     helmPackageName: "app-boilerplate-chart"
-    acrRegistry: "featureflagacr"
+    acrRegistry: "Azurelearnacr"
     imageTag: "0.1.3"
