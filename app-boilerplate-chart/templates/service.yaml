@@ -5,10 +5,10 @@ metadata:
   labels:
     {{- include "app-boilerplate-chart.labels" . | nindent 4 }}
 spec:
-  type: {{ .Values.service.type }}
+  type: {{ (.Values.service).type }}
   ports:
-    - port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.containerPort }}
-      protocol: {{ .Values.service.protocol }}
+    - port: {{ (.Values.service).port }}
+      targetPort: {{ (.Values.service).containerPort }}
+      protocol: {{ (.Values.service).protocol }}
   selector:
     {{- include "app-boilerplate-chart.selectorLabels" . | nindent 4 }}
