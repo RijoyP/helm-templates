@@ -24,6 +24,7 @@ extends:
   
   #parameter to pass for CI
   parameters:
+    serviceConnection: 'svc-application-deployment'
     applicationHelmFilePath: "app-boilerplate-chart"
     helmPackageName: "app-boilerplate-chart"
     acrRegistry: "eshopmicroserviceacr"
