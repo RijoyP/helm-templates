@@ -4,6 +4,9 @@ pool:
   vmImage: 'ubuntu-latest'
 
 parameters:
+  - name: repoName
+    type: string
+    default: 'temp-repo'
   - name: chartName
     type: string
     default: 'rabbitmq'
@@ -51,9 +54,9 @@ stages:
                 az acr login --name ${{ parameters.acrName }}
 
                 echo "➡ Adding repo and pulling chart"
-                helm repo add temp-repo ${{ parameters.chartRepo }}
+                helm repo add ${{ parameters.repoName }} ${{ parameters.chartRepo }}
                 helm repo update
-                helm pull temp-repo/${{ parameters.chartName }} \
+                helm pull ${{ parameters.repoName }}/${{ parameters.chartName }} \
                   --version ${{ parameters.chartVersion }} \
                   --untar
 
