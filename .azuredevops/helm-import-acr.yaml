@@ -15,7 +15,7 @@ parameters:
     default: '15.2.0'
   - name: acrName
     type: string
-    default: 'eshopacr'
+    default: 'eshopmicroserviceacr'
   - name: acrRepoPath
     type: string
     default: 'helm'
