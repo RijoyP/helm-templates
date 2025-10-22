@@ -57,8 +57,8 @@ stages:
                   --version ${{ parameters.chartVersion }} \
                   --untar
 
-                echo "➡ Logging into ACR via Helm"
-                helm registry login ${{ parameters.acrName }}.azurecr.io
+                #echo "➡ Logging into ACR via Helm"
+                #helm registry login ${{ parameters.acrName }}.azurecr.io
 
                 echo "➡ Packaging and pushing chart to ACR"
                 helm package ${{ parameters.chartName }}
