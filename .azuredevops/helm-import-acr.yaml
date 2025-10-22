@@ -40,24 +40,29 @@ stages:
               inlineScript: |
                 set -e
 
-                echo "➡ Logging into Azure Container Registry"
+                echo "➡ Installing Helm (latest stable version)"
+                curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+                helm version
+
+                echo "➡ Enabling OCI support"
+                export HELM_EXPERIMENTAL_OCI=1
+
+                echo "➡ Logging into ACR"
                 az acr login --name ${{ parameters.acrName }}
 
-                echo "➡ Installing Helm"
-                curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-
-                echo "➡ Setting Helm OCI flag"
-                export HELM_EXPERIMENTAL_OCI=${HELM_EXPERIMENTAL_OCI:-${{ variables.helmExperimental }}}
-
-                echo "➡ Adding Helm repository: ${{ parameters.chartRepo }}"
+                echo "➡ Adding repo and pulling chart"
                 helm repo add temp-repo ${{ parameters.chartRepo }}
                 helm repo update
+                helm pull temp-repo/${{ parameters.chartName }} \
+                  --version ${{ parameters.chartVersion }} \
+                  --untar
 
-                echo "➡ Pulling chart: ${{ parameters.chartName }}:${{ parameters.chartVersion }}"
-                helm pull temp-repo/${{ parameters.chartName }} --version ${{ parameters.chartVersion }} --untar
+                echo "➡ Logging into ACR via Helm"
+                helm registry login ${{ parameters.acrName }}.azurecr.io
 
-                echo "➡ Pushing chart to ACR as OCI artifact"
-                helm chart save ./${{ parameters.chartName }} oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}/${{ parameters.chartName }}
-                helm chart push oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}/${{ parameters.chartName }}:${{ parameters.chartVersion }}
+                echo "➡ Packaging and pushing chart to ACR"
+                helm package ${{ parameters.chartName }}
+                helm push ${{ parameters.chartName }}-${{ parameters.chartVersion }}.tgz \
+                  oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}
 
-                echo "✅ Helm Chart successfully pushed to ACR"
+                echo "✅ Successfully pushed ${{ parameters.chartName }}:${{ parameters.chartVersion }} to ACR"
