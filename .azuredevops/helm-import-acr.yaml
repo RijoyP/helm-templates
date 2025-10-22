@@ -22,7 +22,7 @@ parameters:
 
 variables:
   helmExperimental: '1'
-  serviceConnection: 'svc-application-connection'
+  serviceConnection: 'svc-application-deployment'
   region: 'Norway East'
 
 stages:
