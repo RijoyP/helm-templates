@@ -1,0 +1,63 @@
+trigger: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+parameters:
+  - name: chartName
+    type: string
+    default: 'rabbitmq'
+  - name: chartRepo
+    type: string
+    default: 'https://charts.bitnami.com/bitnami'
+  - name: chartVersion
+    type: string
+    default: '15.2.0'
+  - name: acrName
+    type: string
+    default: 'eshopacr'
+  - name: acrRepoPath
+    type: string
+    default: 'helm'
+
+variables:
+  helmExperimental: '1'
+  serviceConnection: 'svc-application-connection'
+  region: 'Norway East'
+
+stages:
+  - stage: PushHelmChart
+    displayName: 'Pull and Push Helm Chart to ACR (as OCI)'
+    jobs:
+      - job: PushHelm
+        displayName: 'Pull and Push Helm OCI Chart'
+        steps:
+          - task: AzureCLI@2
+            inputs:
+              azureSubscription: $(serviceConnection)
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                set -e
+
+                echo "➡ Logging into Azure Container Registry"
+                az acr login --name ${{ parameters.acrName }}
+
+                echo "➡ Installing Helm"
+                curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+                echo "➡ Setting Helm OCI flag"
+                export HELM_EXPERIMENTAL_OCI=${HELM_EXPERIMENTAL_OCI:-${{ variables.helmExperimental }}}
+
+                echo "➡ Adding Helm repository: ${{ parameters.chartRepo }}"
+                helm repo add temp-repo ${{ parameters.chartRepo }}
+                helm repo update
+
+                echo "➡ Pulling chart: ${{ parameters.chartName }}:${{ parameters.chartVersion }}"
+                helm pull temp-repo/${{ parameters.chartName }} --version ${{ parameters.chartVersion }} --untar
+
+                echo "➡ Pushing chart to ACR as OCI artifact"
+                helm chart save ./${{ parameters.chartName }} oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}/${{ parameters.chartName }}
+                helm chart push oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}/${{ parameters.chartName }}:${{ parameters.chartVersion }}
+
+                echo "✅ Helm Chart successfully pushed to ACR"
