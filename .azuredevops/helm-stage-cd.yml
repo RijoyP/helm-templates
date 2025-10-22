@@ -1,12 +1,6 @@
 name: "helm-app-boilerplate-deployment"
 
-trigger:
-  branches:
-    include:
-      - main
-  paths:
-    include:
-      - '.azuredevops/**'
+trigger: none
 
 resources:
   repositories:
