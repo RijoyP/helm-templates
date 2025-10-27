@@ -30,5 +30,6 @@ extends:
     serviceConnection: $(serviceConnection)
     applicationHelmFilePath: "app-boilerplate-chart"
     helmPackageName: "app-boilerplate-chart"
-    acrRegistry: "eshopmicroserviceacr"
-    imageTag: "0.1.0"
+    acrRegistry: ${{parameters.acrRegistry}}
+    imageTag: ${{parameters.imageTag}}
+    
