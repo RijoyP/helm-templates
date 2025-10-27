@@ -23,49 +23,24 @@ parameters:
     type: string
     default: 'helm'
 
-variables:
-  helmExperimental: '1'
-  serviceConnection: 'svc-application-deployment'
-  region: 'Norway East'
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: Base Foundation/CICD-Templates
+      ref: refs/heads/main
 
-stages:
-  - stage: PushHelmChart
-    displayName: 'Pull and Push Helm Chart to ACR (as OCI)'
-    jobs:
-      - job: PushHelm
-        displayName: 'Pull and Push Helm OCI Chart'
-        steps:
-          - task: AzureCLI@2
-            inputs:
-              azureSubscription: $(serviceConnection)
-              scriptType: 'bash'
-              scriptLocation: 'inlineScript'
-              inlineScript: |
-                set -e
 
-                echo "➡ Installing Helm (latest stable version)"
-                curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-                helm version
+variables: 
+  - template: "variables.yml"
 
-                echo "➡ Enabling OCI support"
-                export HELM_EXPERIMENTAL_OCI=1
-
-                echo "➡ Logging into ACR"
-                az acr login --name ${{ parameters.acrName }}
-
-                echo "➡ Adding repo and pulling chart"
-                helm repo add ${{ parameters.repoName }} ${{ parameters.chartRepo }}
-                helm repo update
-                helm pull ${{ parameters.repoName }}/${{ parameters.chartName }} \
-                  --version ${{ parameters.chartVersion }} \
-                  --untar
-
-                #echo "➡ Logging into ACR via Helm"
-                #helm registry login ${{ parameters.acrName }}.azurecr.io
-
-                echo "➡ Packaging and pushing chart to ACR"
-                helm package ${{ parameters.chartName }}
-                helm push ${{ parameters.chartName }}-${{ parameters.chartVersion }}.tgz \
-                  oci://${{ parameters.acrName }}.azurecr.io/${{ parameters.acrRepoPath }}
-
-                echo "✅ Successfully pushed ${{ parameters.chartName }}:${{ parameters.chartVersion }} to ACR"
+extends:
+  template: helm/helm-oci-push-acr.yaml@templates
+  
+  #parameter to pass for CI
+  parameters:
+    serviceConnection: 'svc-application-deployment'
+    applicationHelmFilePath: "app-boilerplate-chart"
+    helmPackageName: "app-boilerplate-chart"
+    acrRegistry: "eshopmicroserviceacr"
+    imageTag: "0.1.0"
