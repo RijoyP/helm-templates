@@ -1,5 +1,5 @@
 variables:
-  serviceConnection: "svc-rm-application-deployment"
+  serviceConnection: "svc-application-deployment"
   vmImage: "windows-latest"
   poolName: ""
   subscriptionId: "165fdcb8-911b-41f7-b14a-4ea2c52d5e06"
