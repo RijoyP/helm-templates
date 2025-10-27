@@ -1,8 +1,5 @@
 trigger: none
 
-pool:
-  vmImage: 'ubuntu-latest'
-
 parameters:
   - name: repoName
     type: string
@@ -30,7 +27,6 @@ resources:
       name: Base Foundation/CICD-Templates
       ref: refs/heads/main
 
-
 variables: 
   - template: "variables.yml"
 
@@ -39,8 +35,11 @@ extends:
   
   #parameter to pass for CI
   parameters:
-    serviceConnection: 'svc-application-deployment'
-    applicationHelmFilePath: "app-boilerplate-chart"
-    helmPackageName: "app-boilerplate-chart"
-    acrRegistry: "eshopmicroserviceacr"
-    imageTag: "0.1.0"
+    serviceConnection: $(serviceConnection)
+    repoName: ${{parameters.repoName}}
+    chartName: ${{parameters.chartName}}
+    chartRepo: ${{parameters.chartRepo}}
+    chartVersion: ${{parameters.chartVersion}}
+    acrName: ${{parameters.acrName}}
+    acrRepoPath: ${{parameters.acrRepoPath}}
+
