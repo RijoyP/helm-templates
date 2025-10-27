@@ -6,7 +6,7 @@ resources:
   repositories:
     - repository: templates
       type: git
-      name: Base Foundation/common-templates
+      name: Base Foundation/CICD-Templates
       ref: refs/heads/main
 
 
@@ -14,7 +14,7 @@ variables:
   - template: "variables.yml"
 
 extends:
-  template: apps/job.helmTemplatePush.yml@templates
+  template: helm/helm-oci-push-acr.yaml@templates
   
   #parameter to pass for CI
   parameters:
