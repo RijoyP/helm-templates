@@ -2,6 +2,15 @@ name: "helm-app-boilerplate-deployment"
 
 trigger: none
 
+parameters:
+  - name: acrRegistry
+    type: string
+    default: 'eshopmicroserviceacr'
+  - name: imageTag
+    type: string
+    default: '0.0.1'
+
+
 resources:
   repositories:
     - repository: templates
@@ -18,7 +27,7 @@ extends:
   
   #parameter to pass for CI
   parameters:
-    serviceConnection: 'svc-application-deployment'
+    serviceConnection: $(serviceConnection)
     applicationHelmFilePath: "app-boilerplate-chart"
     helmPackageName: "app-boilerplate-chart"
     acrRegistry: "eshopmicroserviceacr"
