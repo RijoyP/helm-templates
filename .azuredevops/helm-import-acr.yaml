@@ -35,7 +35,7 @@ variables:
   - template: "variables.yml"
 
 extends:
-  template: helm/helm-oci-push-acr.yaml@templates
+  template: helm/helm-import-oci-acr.yaml@templates
   
   #parameter to pass for CI
   parameters:
