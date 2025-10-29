@@ -37,6 +37,24 @@ spec:
             - name: http
               containerPort: {{ (.Values.service).containerPort }}
               protocol: TCP
+          {{- if .Values.envFrom }}
+          envFrom:
+            {{- if .Values.envFrom.configMap }}
+            - configMapRef:
+                name: {{ .Values.envFrom.configMap }}
+            {{- end }}
+            {{- if .Values.envFrom.secret }}
+            - secretRef:
+                name: {{ .Values.envFrom.secret }}
+            {{- end }}
+          {{- end }}
+          {{- if .Values.env }}
+          env:
+            {{- range .Values.env }}
+            - name: {{ .name }}
+              value: {{ .value | quote }}
+            {{- end }}
+          {{- end }}
           livenessProbe:
             httpGet:
               path: /
