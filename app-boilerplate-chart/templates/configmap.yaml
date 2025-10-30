@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.configMapName }}
+  name: {{ .Values.releaseName }}-config
   labels:
     {{- include "app-boilerplate-chart.labels" . | nindent 4 }}
 data:
